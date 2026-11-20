@@ -1,6 +1,7 @@
 """WindowNet's head re-run on cached window features, plus the scoring rules of PROTOCOL.md.
 
 head_logits must match WindowNet.forward in eval mode. check() compares the two on a few gold studies.
+It assumes a checkpoint with resize 0 and no depth_conv, which this module does not implement.
 """
 import sys
 from pathlib import Path
@@ -69,7 +70,6 @@ def n_changed(h0, h1):
 
 
 def check():
-    from extract import encode  # noqa: F401  (keeps the import path identical to the extraction run)
     from model import build_from_checkpoint, to_input
     from train import index_cache
     model = build_from_checkpoint(load_checkpoint(CKPT)).cuda().eval()
